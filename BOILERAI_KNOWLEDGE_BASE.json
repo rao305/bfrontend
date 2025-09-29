@@ -1,0 +1,993 @@
+{
+  "metadata": {
+    "institution": "Purdue University",
+    "campus": "West Lafayette Campus",
+    "college": "College of Science",
+    "catalog_year": "Fall 2024",
+    "version": "1.0",
+    "last_updated": "2024-12-19",
+    "description": "Comprehensive knowledge base for Purdue University Computer Science, Data Science, and Artificial Intelligence programs"
+  },
+  
+  "courses": {
+    "CS18000": {
+      "title": "Problem Solving and Object-Oriented Programming",
+      "credits": 4,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Problem solving and algorithms; implementation in a high-level language; conditionals; iteration and debugging; collections; searching and sorting; decomposition; object-oriented design; subclassing; exceptions; GUIs; file I/O; ADTs; preview of later CS topics. Credit not given for CS 18000 and 15600/15800/15900. Not open to students with credit in CS 24000.",
+      "prerequisites": {
+        "type": "one_of",
+        "options": [
+          "MA16100", "MA16300", "MA16500", "MA16700", 
+          ["MA22100", "MA22200"], 
+          ["MA22300", "MA22400"], 
+          ["MA16010", "MA16020"], 
+          "MA16021", 
+          "MATH16500"
+        ],
+        "min_grade": "C"
+      },
+      "learning_outcomes": [
+        "Analyze problems, design algorithms, and implement solutions"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture", "Recitation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_core": true,
+      "is_active": true
+    },
+    
+    "CS18200": {
+      "title": "Foundations of Computer Science",
+      "credits": 3,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Logic and proofs; sets, functions, relations; sequences and summations; number representations; counting; algorithm analysis fundamentals; graphs and trees; recursion; Boolean logic; finite automata; pushdown automata; computability and undecidability.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "type": "one_of",
+            "options": ["CS17600", "CS18000"],
+            "min_grade": "C"
+          },
+          {
+            "type": "one_of",
+            "options": [
+              "MA16100", "MA16300", "MA16500", "MA16700", 
+              ["MA22100", "MA22200"], 
+              ["MA22300", "MA22400"], 
+              ["MA16010", "MA16020"], 
+              "MA16021", 
+              "MATH16500"
+            ],
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Apply discrete mathematical tools and reasoning relevant to CS"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture", "Practice Study Observation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_core": true,
+      "is_active": true
+    },
+    
+    "CS24000": {
+      "title": "Programming in C",
+      "credits": 3,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Programming in C language; data types, control structures, functions, arrays, pointers, structures, file I/O, dynamic memory allocation, recursion, and basic algorithms.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS18000",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Master C programming fundamentals",
+        "Understand memory management and pointers",
+        "Implement basic algorithms in C"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_core": true,
+      "is_active": true
+    },
+    
+    "CS25000": {
+      "title": "Computer Architecture",
+      "credits": 4,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Computer organization and architecture; instruction set architecture; processor design; memory hierarchy; I/O systems; performance evaluation; assembly language programming.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS18200",
+            "min_grade": "C"
+          },
+          {
+            "course": "CS24000",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand computer organization and architecture",
+        "Program in assembly language",
+        "Analyze system performance"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_core": true,
+      "is_active": true
+    },
+    
+    "CS25100": {
+      "title": "Data Structures and Algorithms",
+      "credits": 3,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Data structures and algorithms; arrays, linked lists, stacks, queues, trees, graphs, hash tables; sorting and searching algorithms; algorithm analysis and complexity; recursion.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS18200",
+            "min_grade": "C"
+          },
+          {
+            "type": "one_of",
+            "options": ["CS24000", "CS24200", "STAT24200"],
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Design and implement fundamental data structures",
+        "Analyze algorithm complexity",
+        "Apply appropriate algorithms to solve problems"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_core": true,
+      "is_active": true
+    },
+    
+    "CS25200": {
+      "title": "Systems Programming",
+      "credits": 4,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Systems programming concepts; process management, memory management, file systems, inter-process communication, network programming, system calls, and low-level programming.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25000",
+            "min_grade": "C"
+          },
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand operating system concepts",
+        "Program system-level applications",
+        "Work with processes and memory management"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_core": true,
+      "is_active": true,
+      "track_declaration_deadline": true
+    },
+    
+    "CS19300": {
+      "title": "Tools",
+      "credits": 1,
+      "level": "Lower Division",
+      "department": "Computer Science",
+      "description": "Introduction to software development tools and environments used in computer science courses.",
+      "prerequisites": {
+        "type": "corequisite",
+        "course": "CS18000"
+      },
+      "learning_outcomes": [
+        "Master essential development tools",
+        "Understand version control systems",
+        "Set up development environments"
+      ],
+      "schedule_types": ["Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_seminar": true,
+      "is_active": true
+    },
+    
+    "CS30700": {
+      "title": "Software Engineering I",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Software engineering principles; requirements analysis, design, implementation, testing, maintenance; software development lifecycle; project management; team collaboration.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Apply software engineering principles",
+        "Work effectively in development teams",
+        "Understand software development lifecycle"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS35200": {
+      "title": "Compilers",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Compiler design and construction; lexical analysis, parsing, semantic analysis, code generation, optimization; compiler tools and techniques.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          },
+          {
+            "course": "CS25200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand compiler construction principles",
+        "Implement compiler components",
+        "Apply optimization techniques"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS35400": {
+      "title": "Operating Systems",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Operating system concepts; process management, memory management, file systems, I/O systems, security, distributed systems.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand operating system internals",
+        "Design system-level software",
+        "Analyze system performance"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS37300": {
+      "title": "Data Mining and Machine Learning",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Introduction to data mining and machine learning; classification, clustering, association rules, neural networks, evaluation methods, applications.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          },
+          {
+            "course": "CS25200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Apply machine learning algorithms",
+        "Evaluate model performance",
+        "Understand data mining techniques"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS38100": {
+      "title": "Introduction to Analysis of Algorithms",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Algorithm analysis and design; time and space complexity, divide-and-conquer, dynamic programming, greedy algorithms, graph algorithms, NP-completeness.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          },
+          {
+            "course": "MA26100",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Analyze algorithm complexity",
+        "Design efficient algorithms",
+        "Understand computational complexity theory"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS40700": {
+      "title": "Software Engineering Capstone",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Capstone project in software engineering; large-scale software development, project management, team collaboration, documentation, testing, deployment.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS30700",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Complete large-scale software project",
+        "Apply software engineering principles",
+        "Work effectively in development teams"
+      ],
+      "schedule_types": ["Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_capstone": true,
+      "is_active": true
+    },
+    
+    "CS40800": {
+      "title": "Software Testing",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Software testing principles and techniques; unit testing, integration testing, system testing, test-driven development, automated testing, quality assurance.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS30700",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Design comprehensive test suites",
+        "Apply testing methodologies",
+        "Implement automated testing"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS47100": {
+      "title": "Introduction to Artificial Intelligence",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Introduction to artificial intelligence; search algorithms, knowledge representation, reasoning, machine learning, natural language processing, computer vision.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          },
+          {
+            "course": "CS25200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand AI fundamentals",
+        "Implement AI algorithms",
+        "Apply AI techniques to real problems"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "CS47300": {
+      "title": "Web Information Search and Management",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Computer Science",
+      "description": "Web information retrieval and management; search engines, information extraction, text processing, web mining, information systems.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "CS25100",
+            "min_grade": "C"
+          },
+          {
+            "course": "CS25200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand web information systems",
+        "Implement search algorithms",
+        "Apply information retrieval techniques"
+      ],
+      "schedule_types": ["Distance Learning", "Laboratory", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    },
+    
+    "MA16100": {
+      "title": "Plane Analytic Geometry and Calculus I",
+      "credits": 5,
+      "level": "Lower Division",
+      "department": "Mathematics",
+      "description": "Limits, continuity, derivatives, applications of derivatives, integration, fundamental theorem of calculus.",
+      "prerequisites": {
+        "type": "none"
+      },
+      "learning_outcomes": [
+        "Master single-variable calculus",
+        "Apply calculus to solve problems",
+        "Understand fundamental mathematical concepts"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture", "Recitation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_math_requirement": true,
+      "is_active": true
+    },
+    
+    "MA16200": {
+      "title": "Plane Analytic Geometry and Calculus II",
+      "credits": 5,
+      "level": "Lower Division",
+      "department": "Mathematics",
+      "description": "Techniques of integration, applications of integration, sequences and series, parametric equations, polar coordinates.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "MA16100",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Master integration techniques",
+        "Understand sequences and series",
+        "Apply calculus to advanced problems"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture", "Recitation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_math_requirement": true,
+      "is_active": true
+    },
+    
+    "MA26100": {
+      "title": "Multivariate Calculus",
+      "credits": 4,
+      "level": "Lower Division",
+      "department": "Mathematics",
+      "description": "Multivariable functions, partial derivatives, multiple integrals, vector fields, line and surface integrals.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "MA16200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Master multivariable calculus",
+        "Apply vector calculus concepts",
+        "Solve problems in multiple dimensions"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture", "Recitation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_math_requirement": true,
+      "is_active": true
+    },
+    
+    "MA26500": {
+      "title": "Linear Algebra",
+      "credits": 3,
+      "level": "Lower Division",
+      "department": "Mathematics",
+      "description": "Systems of linear equations, matrices, determinants, vector spaces, linear transformations, eigenvalues and eigenvectors.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "MA16200",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Master linear algebra concepts",
+        "Solve systems of linear equations",
+        "Understand vector spaces and transformations"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture", "Recitation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_math_requirement": true,
+      "is_active": true
+    },
+    
+    "STAT35000": {
+      "title": "Introduction to Statistics",
+      "credits": 3,
+      "level": "Lower Division",
+      "department": "Statistics",
+      "description": "Descriptive statistics, probability, random variables, sampling distributions, estimation, hypothesis testing, regression analysis.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "MA16100",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Understand statistical concepts",
+        "Apply statistical methods",
+        "Interpret statistical results"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture", "Recitation"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_statistics_requirement": true,
+      "is_active": true
+    },
+    
+    "STAT41600": {
+      "title": "Probability",
+      "credits": 3,
+      "level": "Upper Division",
+      "department": "Statistics",
+      "description": "Probability theory, random variables, distributions, expectation, moment generating functions, limit theorems.",
+      "prerequisites": {
+        "type": "all_of",
+        "requirements": [
+          {
+            "course": "MA26100",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "learning_outcomes": [
+        "Master probability theory",
+        "Understand random variables and distributions",
+        "Apply probability to solve problems"
+      ],
+      "schedule_types": ["Distance Learning", "Lecture"],
+      "campuses": ["Indianapolis", "West Lafayette"],
+      "is_active": true
+    }
+  },
+  
+  "tracks": {
+    "machine_intelligence": {
+      "name": "Machine Intelligence Track",
+      "description": "Focus on artificial intelligence, machine learning, and data mining",
+      "total_credits": 18,
+      "requirements": [
+        {
+          "group_key": "mi_req_ml_dm",
+          "requirement": "Machine Learning/Data Mining",
+          "need": 1,
+          "options": ["CS37300"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "mi_req_alg",
+          "requirement": "Algorithms",
+          "need": 1,
+          "options": ["CS38100"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "mi_req_ai_or_ir",
+          "requirement": "AI or Information Retrieval",
+          "need": 1,
+          "options": ["CS47100", "CS47300"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "mi_req_prob",
+          "requirement": "Probability/Statistics",
+          "need": 1,
+          "options": ["STAT41600", "MA41600", "STAT51200"],
+          "min_grade": "C"
+        }
+      ],
+      "electives": [
+        {
+          "group_key": "mi_electives",
+          "requirement": "MI Track Electives",
+          "need": 2,
+          "options": [
+            "CS31100", "CS41100", "CS31400", "CS34800", "CS35200",
+            "CS44800", "CS45600", "CS45800", "CS48300", "CS43900",
+            "CS44000", "CS47500", "CS57700", "CS57800"
+          ],
+          "min_grade": "C"
+        }
+      ],
+      "career_focus": [
+        "Artificial Intelligence Research",
+        "Machine Learning Engineering",
+        "Data Science",
+        "Computer Vision",
+        "Natural Language Processing",
+        "Robotics"
+      ]
+    },
+    
+    "software_engineering": {
+      "name": "Software Engineering Track",
+      "description": "Focus on large-scale software development, testing, and project management",
+      "total_credits": 18,
+      "requirements": [
+        {
+          "group_key": "se_req_se1",
+          "requirement": "Software Engineering I",
+          "need": 1,
+          "options": ["CS30700"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "se_req_compiler_or_os",
+          "requirement": "Compilers or Operating Systems",
+          "need": 1,
+          "options": ["CS35200", "CS35400"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "se_req_alg",
+          "requirement": "Algorithms",
+          "need": 1,
+          "options": ["CS38100"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "se_req_testing",
+          "requirement": "Software Testing",
+          "need": 1,
+          "options": ["CS40800"],
+          "min_grade": "C"
+        },
+        {
+          "group_key": "se_req_capstone",
+          "requirement": "Software Engineering Capstone",
+          "need": 1,
+          "options": ["CS40700"],
+          "min_grade": "C",
+          "special_rules": {
+            "epics_substitution": {
+              "courses": ["EPCS41100", "EPCS41200"],
+              "note": "EPICS pair may replace CS40700 with track-chair approval"
+            }
+          }
+        }
+      ],
+      "electives": [
+        {
+          "group_key": "se_electives",
+          "requirement": "SE Track Electives",
+          "need": 1,
+          "options": [
+            "CS34800", "CS35100", "CS35200", "CS35300", "CS35400",
+            "CS37300", "CS42200", "CS42600", "CS44800", "CS45600",
+            "CS47100", "CS47300", "CS48900", "CS49000-DSO",
+            "CS49000-SWS", "CS51000", "CS59000-SRS"
+          ],
+          "min_grade": "C",
+          "special_rules": {
+            "competitive_programming_pair": {
+              "courses": ["CS31100", "CS41100"],
+              "note": "CS31100+CS41100 pair counts as one elective"
+            }
+          }
+        }
+      ],
+      "career_focus": [
+        "Software Development",
+        "System Architecture",
+        "DevOps Engineering",
+        "Quality Assurance",
+        "Project Management",
+        "Technical Leadership"
+      ]
+    }
+  },
+  
+  "requirements": {
+    "cs_core": {
+      "name": "Computer Science Core",
+      "description": "Foundation courses required for all CS majors",
+      "credits_required": 21,
+      "courses": ["CS18000", "CS18200", "CS24000", "CS25000", "CS25100", "CS25200"],
+      "min_grade": "C",
+      "notes": "Must achieve C or better in all courses"
+    },
+    
+    "cs_math": {
+      "name": "Mathematics Requirements",
+      "description": "Mathematical foundation for CS",
+      "credits_required": "7-8",
+      "requirements": [
+        {
+          "requirement": "Multivariate Calculus",
+          "need": 1,
+          "options": ["MA26100", "MA27101"],
+          "min_grade": "C",
+          "notes": "Must achieve C or better for upper level CS courses"
+        },
+        {
+          "requirement": "Linear Algebra",
+          "need": 1,
+          "options": ["MA26500", "MA35100"],
+          "min_grade": "C",
+          "notes": "Must achieve C or better for upper level CS courses"
+        }
+      ]
+    },
+    
+    "cs_track_selectives": {
+      "name": "Track Selectives",
+      "description": "Track-specific requirements and electives",
+      "credits_required": "18-21",
+      "min_grade": "C",
+      "notes": "Must achieve C or better in all courses. Select from track-specific requirements."
+    },
+    
+    "general_education": {
+      "name": "General Education Requirements",
+      "description": "University core curriculum",
+      "credits_required": "32-62",
+      "requirements": [
+        "English Composition",
+        "Calculus I & II",
+        "Statistics",
+        "Technical Writing",
+        "Technical Presenting",
+        "Foreign Language Requirements",
+        "General Education Requirements",
+        "Great Issues",
+        "Multidisciplinary Experience",
+        "Lab Science Requirements"
+      ],
+      "core_areas": [
+        "Human Cultures Humanities",
+        "Human Cultures Behavioral/Social Science",
+        "Information Literacy",
+        "Science #1",
+        "Science #2",
+        "Science, Technology, and Society",
+        "Written Communication",
+        "Oral Communication",
+        "Quantitative Reasoning"
+      ]
+    }
+  },
+  
+  "majors": {
+    "computer_science": {
+      "name": "Computer Science, BS",
+      "description": "Bachelor of Science in Computer Science",
+      "total_credits_required": 120,
+      "minimum_gpa_required": 2.0,
+      "minimum_major_gpa_required": 2.0,
+      "minimum_grade_core_courses": "C",
+      "tracks_available": ["machine_intelligence", "software_engineering"],
+      "track_declaration_deadline": "By the term containing CS25200",
+      "core_requirements": ["cs_core", "cs_math", "cs_track_selectives", "general_education"]
+    },
+    
+    "data_science": {
+      "name": "Data Science, BS",
+      "description": "Bachelor of Science in Data Science",
+      "total_credits_required": 120,
+      "minimum_gpa_required": 2.0,
+      "minimum_major_gpa_required": 2.0,
+      "minimum_grade_core_courses": "C",
+      "tracks_available": [],
+      "notes": "Standalone major with no tracks"
+    },
+    
+    "artificial_intelligence": {
+      "name": "Artificial Intelligence, BS",
+      "description": "Bachelor of Science in Artificial Intelligence",
+      "total_credits_required": 120,
+      "minimum_gpa_required": 2.0,
+      "minimum_major_gpa_required": 2.0,
+      "minimum_grade_core_courses": "C",
+      "tracks_available": [],
+      "notes": "Standalone major with no tracks"
+    }
+  },
+  
+  "codo_requirements": {
+    "computer_science": {
+      "minimum_cumulative_gpa": 2.5,
+      "minimum_math_science_gpa": 2.5,
+      "required_courses": [
+        {
+          "course": "CS18000",
+          "min_grade": "C",
+          "description": "Problem Solving and Object-Oriented Programming"
+        },
+        {
+          "course": "MA16500",
+          "min_grade": "C",
+          "alternatives": ["MA16100"],
+          "description": "Calculus I"
+        },
+        {
+          "course": "LAB_SCIENCE",
+          "min_grade": "C",
+          "description": "One laboratory science course"
+        }
+      ],
+      "in_progress_required": [
+        {
+          "course": "CS24000",
+          "description": "Programming in C"
+        },
+        {
+          "course": "MA16600",
+          "alternatives": ["MA16200"],
+          "description": "Calculus II"
+        }
+      ],
+      "additional_requirements": [
+        "Overall strong academic standing"
+      ]
+    },
+    
+    "data_science": {
+      "minimum_cumulative_gpa": 2.5,
+      "required_courses": [
+        {
+          "course": "CS18000",
+          "min_grade": "C",
+          "alternatives": ["CS15900"],
+          "description": "Problem Solving and Object-Oriented Programming"
+        },
+        {
+          "course": "MA16500",
+          "min_grade": "C",
+          "description": "Calculus I"
+        },
+        {
+          "course": "STAT35000",
+          "min_grade": "C",
+          "description": "Elementary Statistics"
+        }
+      ],
+      "additional_requirements": [
+        "Strong performance in quantitative courses"
+      ]
+    }
+  },
+  
+  "academic_policies": {
+    "grade_requirements": {
+      "core_courses": "C or better",
+      "track_requirements": "C or better",
+      "track_electives": "C or better",
+      "prerequisites": "C or better"
+    },
+    "course_load": {
+      "normal_range": "12-18 credit hours per semester",
+      "overload_threshold": 18,
+      "overload_requires_approval": true,
+      "minimum_full_time": 12
+    },
+    "graduation_requirements": {
+      "total_credits": 120,
+      "minimum_cumulative_gpa": 2.0,
+      "minimum_major_gpa": 2.0,
+      "residency_requirement": "30+ credit hours at Purdue"
+    },
+    "special_policies": [
+      "Grade forgiveness policy available for repeated courses",
+      "Withdrawal deadlines vary by semester",
+      "Academic probation for GPA <2.0",
+      "No double-counting across requirement buckets"
+    ]
+  },
+  
+  "course_offerings": {
+    "availability": {
+      "fall_spring": "Most courses available",
+      "summer": "Limited offerings, mainly lower-level courses",
+      "advanced_courses": "Some offered only once per year",
+      "specialized_electives": "Check course rotation schedule"
+    },
+    "prerequisites": {
+      "CS24000_requires": "CS18000",
+      "CS25000_requires": "CS18200 + CS24000",
+      "CS25100_requires": "CS18200 + (CS24000 OR CS24200 OR STAT24200)",
+      "CS25200_requires": "CS25000 + CS25100",
+      "CS30700_requires": "CS25100",
+      "CS37300_requires": "CS25100 + CS25200",
+      "CS38100_requires": "CS25100 + MA26100"
+    }
+  },
+  
+  "intelligent_features": {
+    "query_patterns": {
+      "machine_intelligence_indicators": [
+        "AI", "artificial intelligence", "machine learning", "ML", "data mining",
+        "neural networks", "deep learning", "computer vision", "NLP",
+        "natural language processing", "robotics", "data science"
+      ],
+      "software_engineering_indicators": [
+        "software engineering", "SE", "testing", "software testing",
+        "project management", "software development", "programming languages",
+        "compilers", "operating systems", "software architecture", "agile"
+      ]
+    },
+    "context_analysis": {
+      "user_interest_analysis": {
+        "research_interest": ["PhD", "research", "graduate school", "thesis"],
+        "industry_focus": ["industry", "job", "career", "internship", "startup"],
+        "specialization_areas": ["security", "web development", "mobile", "games", "systems"]
+      },
+      "prerequisite_awareness": {
+        "description": "Ensure recommendations respect prerequisite chains",
+        "logic": "Check completed courses → validate prerequisites → suggest appropriate next courses"
+      },
+      "performance_context": {
+        "retake_suggestion": "grade < C",
+        "foundation_strength": "grade >= B-",
+        "advanced_readiness": "grade >= B"
+      }
+    }
+  }
+}

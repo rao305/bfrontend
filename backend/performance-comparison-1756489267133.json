@@ -1,0 +1,124 @@
+{
+  "simpleKnowledge": [
+    {
+      "query": "What is CS 180?",
+      "avgTime": 1,
+      "minTime": 0,
+      "maxTime": 3,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 917,
+      "responseType": "enhanced_advisor_response"
+    },
+    {
+      "query": "What are the prerequisites for CS 251?",
+      "avgTime": 0,
+      "minTime": 0,
+      "maxTime": 1,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 1076,
+      "responseType": "enhanced_advisor_response"
+    },
+    {
+      "query": "Compare machine intelligence and software engineering tracks",
+      "avgTime": 18,
+      "minTime": 17,
+      "maxTime": 19,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 2577,
+      "responseType": "academic_advisor_guidance"
+    },
+    {
+      "query": "What courses should I take next semester?",
+      "avgTime": 47,
+      "minTime": 13,
+      "maxTime": 109,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 2577,
+      "responseType": "academic_advisor_guidance"
+    },
+    {
+      "query": "Hi there!",
+      "avgTime": 0,
+      "minTime": 0,
+      "maxTime": 1,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 96,
+      "responseType": "enhanced_greeting"
+    }
+  ],
+  "legacyRAG": [
+    {
+      "query": "What is CS 180?",
+      "avgTime": 22,
+      "minTime": 12,
+      "maxTime": 41,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 30,
+      "responseType": "rag_response"
+    },
+    {
+      "query": "What are the prerequisites for CS 251?",
+      "avgTime": 13,
+      "minTime": 12,
+      "maxTime": 14,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 30,
+      "responseType": "rag_response"
+    },
+    {
+      "query": "Compare machine intelligence and software engineering tracks",
+      "avgTime": 7,
+      "minTime": 6,
+      "maxTime": 9,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 388,
+      "responseType": "rag_response"
+    },
+    {
+      "query": "What courses should I take next semester?",
+      "avgTime": 10,
+      "minTime": 10,
+      "maxTime": 11,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 30,
+      "responseType": "rag_response"
+    },
+    {
+      "query": "Hi there!",
+      "avgTime": 10,
+      "minTime": 9,
+      "maxTime": 10,
+      "successCount": 3,
+      "totalIterations": 3,
+      "successRate": 1,
+      "responseLength": 30,
+      "responseType": "rag_response"
+    }
+  ],
+  "comparison": {
+    "simpleKnowledgeAvg": 22,
+    "legacyRAGAvg": 12,
+    "overallSpeedup": 1.7741935483870968,
+    "simpleSuccessRate": 100,
+    "ragSuccessRate": 100,
+    "timestamp": "2025-08-29T17:41:07.133Z"
+  }
+}

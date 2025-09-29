@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/raoro/OneDrive/Desktop/clitest1-main/my_cli_bot/**)",
+      "Bash(python:*)",
+      "Bash(copy:*)",
+      "Bash(tasklist)",
+      "Bash(findstr:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(wmic process where processid=46944 delete:*)",
+      "Bash(curl:*)",
+      "Bash(npm run dev:*)",
+      "Bash(set GEMINI_API_KEY=AIzaSyCWxJokrDelM0AqONl5Xswva5NRcR4sCqQ)",
+      "Bash(set LLM_PROVIDER=gemini)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

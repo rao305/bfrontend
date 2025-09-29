@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoilerAI - Intelligent Reasoning Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .response-area {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .thinking-indicator {
+            color: #007bff;
+            font-style: italic;
+        }
+        
+        .metrics {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .test-queries {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .query-button {
+            background: #6c757d;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        .query-button:hover {
+            background: #5a6268;
+        }
+        
+        .status-indicators {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .status-green { background-color: #28a745; }
+        .status-red { background-color: #dc3545; }
+        .status-yellow { background-color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 BoilerAI - Intelligent Reasoning Engine Test</h1>
+        <p class="subtitle">Testing the Agent Heartbeat Loop: Input → Model → Tool → Result → Model → Output</p>
+        
+        <div class="status-indicators">
+            <div class="status-item">
+                <div class="status-dot" id="backend-status"></div>
+                <span>Backend: <span id="backend-text">Checking...</span></span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot" id="ai-status"></div>
+                <span>AI Service: <span id="ai-text">Checking...</span></span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot" id="reasoning-status"></div>
+                <span>Reasoning Engine: <span id="reasoning-text">Checking...</span></span>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Configuration</h3>
+            <div class="input-group">
+                <label for="api-key">Gemini API Key:</label>
+                <input type="password" id="api-key" placeholder="AIzaSy..." />
+                <small style="color: #666; display: block; margin-top: 5px;">
+                    Get your free Gemini API key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a>
+                </small>
+            </div>
+            
+            <div class="input-group">
+                <label for="provider">AI Provider:</label>
+                <select id="provider">
+                    <option value="gemini">Gemini (Free)</option>
+                    <option value="openai">OpenAI (Paid)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>💬 Quick Test Queries</h3>
+            <div class="test-queries">
+                <button class="query-button" onclick="setQuery('Hi there!')">
+                    Simple Greeting (No reasoning expected)
+                </button>
+                <button class="query-button" onclick="setQuery('Tell me about CS 180')">
+                    Course Information (Basic tools)
+                </button>
+                <button class="query-button" onclick="setQuery('What math courses do I need for computer science?')">
+                    Math Requirements (Knowledge retrieval)
+                </button>
+                <button class="query-button" onclick="setQuery('I want to specialize in machine learning. What courses should I take and in what order?')">
+                    Complex Planning (Deep thinking expected)
+                </button>
+                <button class="query-button" onclick="setQuery('Compare Machine Intelligence and Software Engineering tracks for someone interested in AI research')">
+                    Track Comparison (Advanced reasoning)
+                </button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Test Query</h3>
+            <div class="input-group">
+                <label for="query">Your Question:</label>
+                <textarea id="query" placeholder="Ask anything about the CS program at Purdue..."></textarea>
+            </div>
+            
+            <button onclick="testAI()" id="test-button">🧠 Test Intelligent Reasoning</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Response Analysis</h3>
+            <div id="response-area" class="response-area">
+                Ready to test! Enter an API key and click "Test Intelligent Reasoning"
+            </div>
+            
+            <div id="metrics" class="metrics" style="display: none;">
+                <strong>Intelligent Reasoning Metrics:</strong><br>
+                <div id="metrics-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lastResponse = null;
+        
+        // Set predefined query
+        function setQuery(query) {
+            document.getElementById('query').value = query;
+        }
+        
+        // Check system status
+        async function checkStatus() {
+            const backendStatus = document.getElementById('backend-status');
+            const backendText = document.getElementById('backend-text');
+            const aiStatus = document.getElementById('ai-status');
+            const aiText = document.getElementById('ai-text');
+            const reasoningStatus = document.getElementById('reasoning-status');
+            const reasoningText = document.getElementById('reasoning-text');
+            
+            // Check backend
+            try {
+                const response = await fetch('http://localhost:5002/api/monitoring/health');
+                if (response.ok) {
+                    backendStatus.className = 'status-dot status-green';
+                    backendText.textContent = 'Connected';
+                } else {
+                    backendStatus.className = 'status-dot status-yellow';
+                    backendText.textContent = 'Connected (Issues)';
+                }
+            } catch (error) {
+                backendStatus.className = 'status-dot status-red';
+                backendText.textContent = 'Disconnected';
+            }
+            
+            // AI and Reasoning status will be checked during actual test
+            aiStatus.className = 'status-dot status-yellow';
+            aiText.textContent = 'Needs API Key';
+            reasoningStatus.className = 'status-dot status-yellow';
+            reasoningText.textContent = 'Ready';
+        }
+        
+        // Test AI function
+        async function testAI() {
+            const query = document.getElementById('query').value.trim();
+            const apiKey = document.getElementById('api-key').value.trim();
+            const provider = document.getElementById('provider').value;
+            const responseArea = document.getElementById('response-area');
+            const metricsDiv = document.getElementById('metrics');
+            const metricsContent = document.getElementById('metrics-content');
+            const testButton = document.getElementById('test-button');
+            
+            if (!query) {
+                responseArea.textContent = 'Please enter a question to test.';
+                responseArea.className = 'response-area error';
+                return;
+            }
+            
+            if (!apiKey) {
+                responseArea.textContent = 'Please enter an API key to test the AI functionality.';
+                responseArea.className = 'response-area error';
+                return;
+            }
+            
+            testButton.disabled = true;
+            testButton.textContent = '🤔 Thinking...';
+            responseArea.textContent = 'Processing your question with intelligent reasoning...';
+            responseArea.className = 'response-area thinking-indicator';
+            metricsDiv.style.display = 'none';
+            
+            const startTime = Date.now();
+            
+            try {
+                // Call the backend API
+                const response = await fetch('http://localhost:5002/api/advisor/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-LLM-Provider': provider,
+                        'X-LLM-Api-Key': apiKey,
+                        'X-LLM-Model': provider === 'gemini' ? 'gemini-1.5-flash' : 'gpt-4o-mini'
+                    },
+                    body: JSON.stringify({
+                        message: query,
+                        profile: null
+                    })
+                });
+                
+                const endTime = Date.now();
+                const totalTime = endTime - startTime;
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(\`API Error (\${response.status}): \${errorData.message || errorData.error || 'Unknown error'}\`);
+                }
+                
+                const data = await response.json();
+                lastResponse = data;
+                
+                // Update status indicators
+                document.getElementById('ai-status').className = 'status-dot status-green';
+                document.getElementById('ai-text').textContent = 'Working';
+                
+                if (data.success && data.data) {
+                    responseArea.className = 'response-area success';
+                    
+                    // Display response with analysis
+                    let output = '✅ INTELLIGENT REASONING RESPONSE:\\n\\n';
+                    output += data.data.response + '\\n\\n';
+                    
+                    // Show intelligent reasoning indicators
+                    if (data.data.metadata) {
+                        output += '🧠 REASONING ANALYSIS:\\n';
+                        output += \`Response Type: \${data.data.metadata.responseType || 'Unknown'}\\n\`;
+                        output += \`Confidence: \${data.data.confidence || 'N/A'}\\n\`;
+                        output += \`Complexity: \${data.data.metadata.complexityLevel || 'N/A'}\\n\`;
+                        output += \`Data Sources Used: \${data.data.metadata.dataSources?.length || 0}\\n\`;
+                        output += \`Reasoning Steps: \${data.data.metadata.reasoningSteps || 0}\\n\`;
+                        output += \`Processing Time: \${data.data.metadata.processingTime || 0}ms\\n\`;
+                        output += \`Quality: \${data.data.metadata.quality || 'Unknown'}\\n\\n\`;
+                        
+                        // Check if intelligent reasoning was used
+                        if (data.data.metadata.responseType === 'intelligent_reasoning') {
+                            output += '🎉 INTELLIGENT REASONING DETECTED!\\n';
+                            output += \`→ This response used the Agent Heartbeat Loop\\n\`;
+                            output += \`→ Multi-step reasoning with \${data.data.metadata.reasoningSteps} steps\\n\`;
+                            output += \`→ Tools used: \${data.data.metadata.dataSources?.join(', ') || 'None'}\\n\`;
+                            document.getElementById('reasoning-status').className = 'status-dot status-green';
+                            document.getElementById('reasoning-text').textContent = 'Active';
+                        } else {
+                            output += '⚠️ Fallback system used (original knowledge base)\\n';
+                            output += \`→ Intelligent reasoning engine may have failed\\n\`;
+                            output += \`→ Check backend logs for errors\\n\`;
+                            document.getElementById('reasoning-status').className = 'status-dot status-yellow';
+                            document.getElementById('reasoning-text').textContent = 'Fallback';
+                        }
+                        
+                        // Show follow-up questions
+                        if (data.data.followUpQuestions && data.data.followUpQuestions.length > 0) {
+                            output += '\\n❓ FOLLOW-UP QUESTIONS:\\n';
+                            data.data.followUpQuestions.forEach((q, idx) => {
+                                output += \`\${idx + 1}. \${q}\\n\`;
+                            });
+                        }
+                    }
+                    
+                    responseArea.textContent = output;
+                    
+                    // Show metrics
+                    metricsContent.innerHTML = \`
+                        Total Response Time: \${totalTime}ms<br>
+                        Backend Processing: \${data.data.metadata?.processingTime || 0}ms<br>
+                        Network Time: \${totalTime - (data.data.metadata?.processingTime || 0)}ms<br>
+                        Success Rate: \${data.success ? '100%' : '0%'}<br>
+                        Personalization: \${data.data.metadata?.personalizationLevel || 'Medium'}
+                    \`;
+                    metricsDiv.style.display = 'block';
+                    
+                } else {
+                    throw new Error('No valid response data received');
+                }
+                
+            } catch (error) {
+                responseArea.className = 'response-area error';
+                responseArea.textContent = \`❌ Test Failed:\\n\\n\${error.message}\\n\\nThis might indicate:\\n• Invalid API key\\n• Backend not running\\n• Network connectivity issues\\n• Intelligent reasoning engine errors\`;
+                
+                document.getElementById('ai-status').className = 'status-dot status-red';
+                document.getElementById('ai-text').textContent = 'Error';
+                document.getElementById('reasoning-status').className = 'status-dot status-red';
+                document.getElementById('reasoning-text').textContent = 'Error';
+            } finally {
+                testButton.disabled = false;
+                testButton.textContent = '🧠 Test Intelligent Reasoning';
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkStatus();
+            
+            // Set default query
+            document.getElementById('query').value = 'Tell me about the Computer Science program at Purdue';
+            
+            // Allow Enter key to submit
+            document.getElementById('query').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    testAI();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

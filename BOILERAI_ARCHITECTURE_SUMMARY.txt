@@ -1,0 +1,310 @@
+BoilerAI - Academic Planning Platform Architecture Summary
+========================================================
+
+OVERVIEW
+========
+BoilerAI is a comprehensive academic planning and course management platform specifically designed for Purdue University students. The system provides intelligent course planning, transcript management, academic advising tools, and degree progress tracking through a modern web-based interface.
+
+TECHNOLOGY STACK
+===============
+
+Frontend (React/TypeScript)
+- React 18 with TypeScript
+- Vite build system for fast development
+- Tailwind CSS for styling
+- React Router for navigation
+- Context API for state management
+- Lucide React for icons
+
+Backend (Node.js/Express)
+- Express.js server framework
+- JWT-based authentication
+- CORS enabled for cross-origin requests
+- File upload handling with multer
+- Database integration (details not specified in codebase)
+
+Key Libraries & Tools
+- OpenAI API integration for transcript parsing
+- Gemini API support for enhanced parsing
+- PDF text extraction capabilities
+- Course database integration
+- GPA calculation algorithms
+
+CORE FEATURES & MODULES
+======================
+
+1. AUTHENTICATION SYSTEM
+   - JWT token-based authentication
+   - Secure login/logout functionality
+   - Session management with token verification
+   - Protected routes for authenticated users
+   - User registration and profile management
+
+2. COURSE SEARCH & DISCOVERY
+   - Comprehensive course database with Purdue courses
+   - Advanced search with filters (subject, level, credits)
+   - Course details including prerequisites, descriptions
+   - Course matching and validation system
+   - Academic year and semester organization
+
+3. ACADEMIC PLANNER
+   - Semester-based course planning interface
+   - Drag-and-drop course scheduling
+   - Credit hour tracking and validation
+   - Multi-semester planning with roadmap visualization
+   - Course prerequisite checking and recommendations
+   - Academic calendar integration
+
+4. TRANSCRIPT MANAGEMENT
+   - PDF transcript upload and processing
+   - AI-powered course extraction using OpenAI/Gemini APIs
+   - Course verification and matching system
+   - Academic history visualization
+   - Semester-by-semester course breakdown
+   - GPA calculation and tracking
+
+5. GPA CALCULATION & ANALYTICS
+   - Real-time GPA calculation (cumulative and semester)
+   - Major GPA calculation for CS requirements
+   - Quality points computation
+   - Academic standing tracking
+   - Grade point mapping for Purdue grading system
+   - Historical GPA trend analysis
+
+6. DEGREE AUDIT & ROADMAP
+   - CS degree requirement tracking
+   - Foundation course progression monitoring
+   - Math requirement validation
+   - Elective planning and categorization
+   - Graduation timeline estimation
+   - Course sequence recommendations
+
+7. DASHBOARD & ANALYTICS
+   - Academic progress overview
+   - Current semester course load
+   - Upcoming course recommendations
+   - Degree completion percentage
+   - Academic performance metrics
+   - Timeline and milestone tracking
+
+ARCHITECTURE COMPONENTS
+======================
+
+Frontend Architecture
+- Single Page Application (SPA) with React
+- Component-based UI with reusable elements
+- Context providers for global state management
+- Service layer for API communications
+- Type-safe interfaces with TypeScript
+- Responsive design with Tailwind CSS
+
+Key Frontend Components:
+- AuthContext: User authentication state
+- AcademicPlanContext: Course planning and transcript data
+- TranscriptUploader: File upload and processing
+- CourseVerificationTable: Course validation interface
+- PurdueUI Components: Consistent design system
+- Navigation and routing components
+
+Backend Architecture
+- RESTful API design with Express.js
+- Middleware-based request processing
+- Route-based organization by feature
+- Authentication middleware for protected endpoints
+- Error handling and validation layers
+- External API integrations (OpenAI, Gemini)
+
+API Endpoints:
+- /api/auth/* - Authentication routes
+- /api/courses/* - Course data and search
+- /api/transcript/* - Transcript processing
+- /api/planner/* - Academic planning
+- /api/settings/* - API key validation
+
+Data Management
+- Local storage for client-side persistence
+- Session storage for temporary data
+- Database integration for user data
+- File upload handling for transcripts
+- External API data integration
+
+SERVICE INTEGRATIONS
+==================
+
+OpenAI API Integration
+- GPT models for transcript text parsing
+- Intelligent course extraction from PDFs
+- Natural language processing for course titles
+- Grade and credit hour extraction
+- Student information parsing
+
+Gemini API Integration
+- Alternative AI parsing service
+- Enhanced transcript processing capabilities
+- Fallback option for OpenAI failures
+- Improved accuracy for complex transcript formats
+
+Course Database
+- Comprehensive Purdue course catalog
+- Course metadata (credits, prerequisites, descriptions)
+- Subject and department organization
+- Course classification system
+- Academic level categorization
+
+SECURITY & COMPLIANCE
+====================
+
+Authentication Security
+- JWT token-based authentication
+- Secure token storage and validation
+- Session timeout management
+- Protected route access control
+
+Data Privacy
+- FERPA compliant transcript handling
+- No permanent storage of sensitive academic data
+- API key validation without storage
+- Secure file upload processing
+- Client-side API key management
+
+API Security
+- Server-side API key validation
+- Rate limiting and error handling
+- CORS configuration for frontend access
+- Input validation and sanitization
+
+USER INTERFACE DESIGN
+====================
+
+Design System
+- Purdue University branding and colors
+- Consistent component library (PurdueUI)
+- Responsive design for mobile and desktop
+- Accessibility features and keyboard navigation
+- Professional academic interface styling
+
+Key UI Features
+- Tabbed interface for different functions
+- Modal dialogs for detailed interactions
+- Progress indicators and status badges
+- Interactive course planning grids
+- File upload with drag-and-drop support
+- Real-time validation feedback
+
+Navigation
+- Main navigation menu with key sections
+- Breadcrumb navigation for complex workflows
+- Quick action buttons and shortcuts
+- Context-sensitive help and guidance
+
+COURSE PLANNING WORKFLOW
+=======================
+
+1. Transcript Upload
+   - Student uploads PDF transcript
+   - AI parses academic history
+   - Course verification and matching
+   - Academic record integration
+
+2. Course Planning
+   - Semester-based planning interface
+   - Course search and selection
+   - Prerequisite validation
+   - Credit hour management
+
+3. Degree Progress
+   - Requirement tracking
+   - Completion percentage calculation
+   - Roadmap generation
+   - Timeline planning
+
+4. Academic Advising
+   - Course recommendations
+   - Sequence optimization
+   - Graduation planning
+   - Academic goal setting
+
+DATA FLOW ARCHITECTURE
+=====================
+
+Frontend Data Flow
+1. User authentication and session management
+2. Transcript upload and processing
+3. Course data retrieval and caching
+4. Academic plan creation and persistence
+5. Real-time GPA calculation and updates
+
+Backend Data Flow
+1. API request authentication and validation
+2. External service integration (OpenAI/Gemini)
+3. Course database queries and responses
+4. File processing and text extraction
+5. Data transformation and formatting
+
+SCALABILITY CONSIDERATIONS
+========================
+
+Performance Optimization
+- Client-side caching of course data
+- Lazy loading of course information
+- Efficient state management
+- Optimized API calls and batching
+- Responsive UI with loading states
+
+Extensibility
+- Modular component architecture
+- Plugin-based AI service integration
+- Configurable course database
+- Extensible transcript parsing
+- Customizable degree requirements
+
+Maintainability
+- TypeScript for type safety
+- Clear separation of concerns
+- Comprehensive error handling
+- Consistent coding patterns
+- Documentation and testing support
+
+DEPLOYMENT ARCHITECTURE
+======================
+
+Development Environment
+- Vite development server for frontend
+- Express server for backend development
+- Environment variable configuration
+- Hot module replacement for fast development
+
+Production Considerations
+- Build optimization and minification
+- Static asset serving
+- Database connection management
+- Environment-specific configurations
+- Monitoring and logging integration
+
+FUTURE ENHANCEMENTS
+==================
+
+Potential Improvements
+- Advanced degree audit algorithms
+- Integration with official Purdue systems
+- Mobile application development
+- Enhanced analytics and reporting
+- Multi-university support
+- Social features for course planning
+- Integration with academic advisors
+- Advanced recommendation algorithms
+
+Technical Debt
+- Enhanced error handling and recovery
+- Comprehensive testing coverage
+- Performance monitoring and optimization
+- Security audit and improvements
+- Documentation expansion
+- Code refactoring and cleanup
+
+CONCLUSION
+==========
+
+BoilerAI represents a comprehensive academic planning solution specifically tailored for Purdue University students. The architecture emphasizes user experience, data security, and academic accuracy through intelligent AI integration and robust course management capabilities. The system provides a solid foundation for academic planning while maintaining flexibility for future enhancements and scalability needs.
+
+The platform successfully combines modern web technologies with academic domain expertise to create an intuitive and powerful tool for student academic success. The modular architecture and clear separation of concerns ensure maintainability and extensibility as the platform evolves to meet changing academic requirements.
