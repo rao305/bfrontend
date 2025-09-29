@@ -10,17 +10,17 @@ This guide shows exactly how to run everything with three terminals. The CLI (Te
 - Gemini API key (starts with `AIzaSy`) from https://makersuite.google.com/app/apikey
 - The full CLI system present at `clitest1-main/my_cli_bot/` (next to this repo or linked via submodule)
 
-Recommended layout on your machine:
+Recommended layout on your machine (example):
 ```
-C:\Users\raoro\OneDrive\Desktop\
-  ├─ bfrontend-main\           # This repo
+C:\path\to\projects\
+  ├─ bfrontend-main\           # This repo (frontend + cli_server.py)
   └─ clitest1-main\
       └─ my_cli_bot\           # External CLI used by the server
 ```
 
 ### Terminal 1 — Start CLI server (runs on http://localhost:8001)
+From the bfrontend-main repo root:
 ```powershell
-cd "C:\Users\raoro\OneDrive\Desktop\bfrontend-main"
 python cli_server.py
 ```
 - When prompted, paste your Gemini key.
@@ -33,8 +33,8 @@ python cli_server.py
 Health check (optional): open `http://localhost:8001/health`.
 
 ### Terminal 2 — Start frontend (runs on http://localhost:3000)
+From the bfrontend-main repo root:
 ```powershell
-cd "C:\Users\raoro\OneDrive\Desktop\bfrontend-main"
 npm run dev
 ```
 Open `http://localhost:3000`.
